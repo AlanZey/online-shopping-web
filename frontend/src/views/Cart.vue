@@ -7,14 +7,16 @@
       </thead>
       <tbody>
         <tr v-for="item in cartItems" :key="item.id">
-          <td>{{ item.productId }}</td>
+          <td>商品编号: {{ item.productId }}</td>
           <td>{{ item.quantity }}</td>
-          <td><button @click="removeItem(item.id)">删除</button></td>
+          <td><button class="del-btn" @click="removeItem(item.id)">删除</button></td>
         </tr>
       </tbody>
     </table>
-    <p v-else>购物车空空如也~</p>
-    <button v-if="cartItems.length > 0" class="checkout-btn" @click="checkout">去结算</button>
+    <p v-else style="text-align:center; color:#999;">购物车空空如也~ 快去首页选购吧！</p>
+    <div class="footer" v-if="cartItems.length > 0">
+      <button class="checkout-btn" @click="checkout">立即结算下单</button>
+    </div>
   </div>
 </template>
 
@@ -51,7 +53,9 @@ onMounted(loadCart)
 </script>
 
 <style scoped>
-.cart-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-.cart-table th, .cart-table td { border: 1px solid #ddd; padding: 12px; text-align: center; }
-.checkout-btn { background: #e4393c; color: white; padding: 10px 30px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+.cart-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; background: white;}
+.cart-table th, .cart-table td { border: 1px solid #ddd; padding: 15px; text-align: center; }
+.del-btn { background: #ff4d4f; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+.footer { text-align: right; }
+.checkout-btn { background: #e4393c; color: white; padding: 12px 40px; border: none; border-radius: 4px; cursor: pointer; font-size: 18px; }
 </style>

@@ -1,6 +1,6 @@
 <template>
   <div class="login-box">
-    <h2>{{ isRegister ? '注册' : '登录' }}</h2>
+    <h2>{{ isRegister ? '注册新账号' : '用户登录' }}</h2>
     <input v-model="form.username" placeholder="用户名" />
     <input v-model="form.password" type="password" placeholder="密码" />
     <template v-if="isRegister">
@@ -40,15 +40,14 @@ const handleSubmit = async () => {
       alert('登录成功')
       router.push('/')
     }
-  } catch (error) {
-    // 错误已在拦截器统一处理
-  }
+  } catch (error) {}
 }
 </script>
 
 <style scoped>
 .login-box { max-width: 400px; margin: 50px auto; padding: 30px; border: 1px solid #ddd; border-radius: 8px; display: flex; flex-direction: column; gap: 15px; }
+h2 { text-align: center; margin-top: 0;}
 input { padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
-button { padding: 10px; background: #42b983; color: white; border: none; border-radius: 4px; cursor: pointer; }
+button { padding: 10px; background: #42b983; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px;}
 .toggle-link { color: #42b983; cursor: pointer; text-align: center; font-size: 14px; }
 </style>

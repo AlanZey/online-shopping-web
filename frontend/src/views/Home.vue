@@ -3,7 +3,7 @@
     <h2>商品列表</h2>
     <div class="product-grid">
       <div class="product-card" v-for="product in products" :key="product.id">
-        <img :src="product.imageUrl || 'https://via.placeholder.com/200'" alt="商品图片">
+        <img :src="product.imageUrl" alt="商品图片" @error="handleImgError">
         <h3>{{ product.name }}</h3>
         <p class="desc">{{ product.description }}</p>
         <p class="price">¥{{ product.price }}</p>
@@ -42,13 +42,19 @@ const addToCart = async (productId) => {
     alert('已加入购物车！')
   } catch (e) {}
 }
+
+// 图片加载失败的占位处理
+const handleImgError = (e) => {
+  e.target.src = 'https://via.placeholder.com/200?text=No+Image'
+}
 </script>
 
 <style scoped>
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
-.product-card { border: 1px solid #eee; padding: 15px; border-radius: 8px; text-align: center; }
-.product-card img { width: 100%; height: 180px; object-fit: cover; }
-.price { color: #e4393c; font-size: 18px; font-weight: bold; }
+.product-card { border: 1px solid #eee; padding: 15px; border-radius: 8px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.product-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 4px; }
+.desc { color: #666; font-size: 12px; height: 34px; overflow: hidden; }
+.price { color: #e4393c; font-size: 18px; font-weight: bold; margin: 10px 0; }
 .stock { color: #999; font-size: 12px; }
 button { width: 100%; padding: 8px; background: #ff9900; color: white; border: none; border-radius: 4px; cursor: pointer; }
 button:disabled { background: #ccc; cursor: not-allowed; }

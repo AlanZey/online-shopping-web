@@ -2,7 +2,8 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
-import './style.css' // 如果有默认的 style.css
+// 如果你有style.css就保留，没有就删掉这行
+//import './style.css' 
 
 const app = createApp(App)
 app.use(createPinia())

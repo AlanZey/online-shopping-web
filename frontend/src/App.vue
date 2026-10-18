@@ -32,7 +32,8 @@ const handleLogout = () => {
 }
 </script>
 
-<style scoped>
+<style>
+body { margin: 0; }
 .app-container { font-family: Arial, sans-serif; }
 .navbar { display: flex; justify-content: space-between; padding: 15px 30px; background: #333; color: white; align-items: center; }
 .logo { font-size: 20px; font-weight: bold; cursor: pointer; }
