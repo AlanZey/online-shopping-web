@@ -9,15 +9,21 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
-      ddl-auto: update   # 自动校验并补充表结构，不会删除已有数据
+      ddl-auto: update
     show-sql: true
     properties:
       hibernate:
         format_sql: true
+  # 🌟 新增下面这段（注意和 datasource 平级）
+  servlet:
+    multipart:
+      max-file-size: 10MB      # 单个文件最大 10MB
+      max-request-size: 20MB   # 单次请求最大 20MB
+
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: Asia/Shanghai
 
 jwt:
   secret: your-super-secret-key-please-change-this-in-production-123456
-  expiration: 86400000  # 24小时
+  expiration: 86400000

@@ -3,7 +3,8 @@
     <h2>商品列表</h2>
     <div class="product-grid">
       <div class="product-card" v-for="product in products" :key="product.id">
-        <img :src="product.imageUrl" alt="商品图片" @error="handleImgError">
+        <!-- 把原来的 :src 改成这样 -->
+        <img :src="getImageUrl(product.imageUrl)" alt="商品图片" @error="handleImgError">
         <h3>{{ product.name }}</h3>
         <p class="desc">{{ product.description }}</p>
         <p class="price">¥{{ product.price }}</p>
@@ -46,6 +47,16 @@ const addToCart = async (productId) => {
 // 图片加载失败的占位处理
 const handleImgError = (e) => {
   e.target.src = 'https://via.placeholder.com/200?text=No+Image'
+}
+
+
+// 将相对路径拼接为完整后端地址
+const getImageUrl = (url) => {
+  if (!url) return 'https://via.placeholder.com/200?text=No+Image'
+  // 如果已经是 http 开头的网络图片，直接返回
+  if (url.startsWith('http')) return url
+  // 否则拼接本地后端地址
+  return `http://localhost:8080${url}`
 }
 </script>
 

@@ -6,6 +6,7 @@
         <router-link to="/">首页</router-link>
         <router-link to="/cart" v-if="userStore.token">购物车</router-link>
         <router-link to="/orders" v-if="userStore.token">我的订单</router-link>
+        <router-link to="/add-product">发布商品</router-link>
         <span v-if="userStore.token">
           欢迎, {{ userStore.username }} | 
           <a href="#" @click.prevent="handleLogout">退出</a>

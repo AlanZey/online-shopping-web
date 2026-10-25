@@ -13,6 +13,11 @@ const routes = [
     path: '/orders', 
     component: () => import('../views/Orders.vue'),
     meta: { requiresAuth: true }
+  },
+    // 在 routes 数组里加上这个
+  { 
+    path: '/add-product', 
+    component: () => import('../views/AddProduct.vue')
   }
 ]
 
