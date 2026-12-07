@@ -1,6 +1,8 @@
 # 在线商城 Online Shopping Web
 
 基于 Vue 3、Spring Boot 3 和 MySQL 的前后端分离商城项目。系统将用户划分为 `CUSTOMER`（顾客）和 `SALES`（销售）两种角色，分别提供购物流程与经营管理功能。
+学号：202430450322
+姓名：陈一畅
 
 ## 角色功能
 
