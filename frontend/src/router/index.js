@@ -3,22 +3,34 @@ import { useUserStore } from '../store/user'
 
 const routes = [
   { path: '/', component: () => import('../views/Home.vue') },
+  { path: '/products/:id', component: () => import('../views/ProductDetail.vue') },
   { path: '/login', component: () => import('../views/Login.vue') },
-  { 
-    path: '/cart', 
+  {
+    path: '/cart',
     component: () => import('../views/Cart.vue'),
-    meta: { requiresAuth: true } // 需要登录才能看
+    meta: { requiresAuth: true, roles: ['CUSTOMER'] }
   },
-  { 
-    path: '/orders', 
+  {
+    path: '/orders',
     component: () => import('../views/Orders.vue'),
-    meta: { requiresAuth: true }
+    meta: { requiresAuth: true, roles: ['CUSTOMER'] }
   },
-    // 在 routes 数组里加上这个
-  { 
-    path: '/add-product', 
-    component: () => import('../views/AddProduct.vue')
-  }
+  {
+    path: '/payment/:id',
+    component: () => import('../views/Payment.vue'),
+    meta: { requiresAuth: true, roles: ['CUSTOMER'] }
+  },
+  {
+    path: '/sales',
+    component: () => import('../views/SalesDashboard.vue'),
+    meta: { requiresAuth: true, roles: ['SALES'] }
+  },
+  {
+    path: '/add-product',
+    component: () => import('../views/AddProduct.vue'),
+    meta: { requiresAuth: true, roles: ['SALES'] }
+  },
+  { path: '/:pathMatch(.*)*', redirect: '/' }
 ]
 
 const router = createRouter({
@@ -29,11 +41,13 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
   const userStore = useUserStore()
   if (to.meta.requiresAuth && !userStore.token) {
-    alert('请先登录')
-    next('/login')
-  } else {
-    next()
+    return next({ path: '/login', query: { redirect: to.fullPath } })
   }
+  if (to.meta.roles && !to.meta.roles.includes(userStore.role)) {
+    alert('当前账号无权访问该页面')
+    return next(userStore.isSales ? '/sales' : '/')
+  }
+  next()
 })
 
 export default router

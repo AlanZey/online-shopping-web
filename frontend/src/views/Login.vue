@@ -11,34 +11,43 @@
     <p @click="isRegister = !isRegister" class="toggle-link">
       {{ isRegister ? '已有账号？去登录' : '没有账号？去注册' }}
     </p>
+    <p class="role-tip">新注册账号默认为顾客；销售账号由系统预置或后台创建。</p>
   </div>
 </template>
 
 <script setup>
 import { ref, reactive } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import request from '../api/request'
 import { useUserStore } from '../store/user'
 
 const router = useRouter()
+const route = useRoute()
 const userStore = useUserStore()
 const isRegister = ref(false)
 const form = reactive({ username: '', password: '', email: '', phone: '' })
 
 const handleSubmit = async () => {
   if (!form.username || !form.password) return alert('请输入账号密码')
+  if (isRegister.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+    return alert('请输入有效邮箱，用于接收订单确认')
+  }
   try {
     if (isRegister.value) {
       await request.post('/auth/register', form)
       alert('注册成功，请登录')
       isRegister.value = false
     } else {
-      const token = await request.post('/auth/login', { 
+      const login = await request.post('/auth/login', {
         username: form.username, password: form.password 
       })
-      userStore.setLoginInfo(token, form.username)
+      userStore.setLoginInfo(login.token, login.username, login.role)
       alert('登录成功')
-      router.push('/')
+      if (route.query.redirect) {
+        router.push(String(route.query.redirect))
+      } else {
+        router.push(login.role === 'SALES' ? '/sales' : '/')
+      }
     }
   } catch (error) {}
 }
@@ -50,4 +59,5 @@ h2 { text-align: center; margin-top: 0;}
 input { padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
 button { padding: 10px; background: #42b983; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px;}
 .toggle-link { color: #42b983; cursor: pointer; text-align: center; font-size: 14px; }
+.role-tip { margin: 0; color: #999; font-size: 12px; line-height: 1.6; text-align: center; }
 </style>

@@ -4,8 +4,8 @@ server:
 spring:
   datasource:
     url: jdbc:mysql://localhost:3306/online-shopping?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
-    username: root
-    password: abc123321@#
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:abc123321@#}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
@@ -14,7 +14,7 @@ spring:
     properties:
       hibernate:
         format_sql: true
-  # 🌟 新增下面这段（注意和 datasource 平级）
+  # 和 datasource
   servlet:
     multipart:
       max-file-size: 10MB      # 单个文件最大 10MB
@@ -24,6 +24,32 @@ spring:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: Asia/Shanghai
 
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_AUTH:false}
+          starttls:
+            enable: ${MAIL_STARTTLS:false}
+          ssl:
+            enable: ${MAIL_SSL_ENABLED:false}
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
 jwt:
-  secret: your-super-secret-key-please-change-this-in-production-123456
-  expiration: 86400000
+  secret: ${JWT_SECRET:your-super-secret-key-please-change-this-in-production-123456}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+app:
+  email:
+    enabled: ${MAIL_ENABLED:false}
+  default-sales:
+    enabled: ${DEFAULT_SALES_ENABLED:true}
+    username: ${DEFAULT_SALES_USERNAME:sales}
+    password: ${DEFAULT_SALES_PASSWORD:Sales@123456}
+    email: ${DEFAULT_SALES_EMAIL:sales@example.com}

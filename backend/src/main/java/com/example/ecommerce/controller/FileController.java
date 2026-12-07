@@ -1,6 +1,8 @@
 package com.example.ecommerce.controller;
 
 import com.example.ecommerce.common.Result;
+import com.example.ecommerce.config.UploadPathResolver;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.File;
@@ -10,6 +12,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/upload")
 public class FileController {
+    @Autowired private UploadPathResolver uploadPathResolver;
 
     @PostMapping("/image")
     public Result<String> uploadImage(@RequestParam("file") MultipartFile file) {
@@ -17,8 +20,7 @@ public class FileController {
 
         try {
             // 1. 获取项目根目录，并在其下创建 uploads 文件夹
-            String uploadDirPath = System.getProperty("user.dir") + "/uploads/";
-            File uploadDir = new File(uploadDirPath);
+            File uploadDir = uploadPathResolver.resolve().toFile();
             if (!uploadDir.exists()) uploadDir.mkdirs();
 
             // 2. 生成新文件名（防止重名）
@@ -27,7 +29,7 @@ public class FileController {
             String newFileName = UUID.randomUUID().toString() + extension;
 
             // 3. 保存文件到本地
-            File dest = new File(uploadDirPath + newFileName);
+            File dest = new File(uploadDir, newFileName);
             file.transferTo(dest);
 
             // 4. 返回可访问的相对路径

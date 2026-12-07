@@ -1,5 +1,6 @@
 package com.example.ecommerce.controller;
 import com.example.ecommerce.common.Result;
+import com.example.ecommerce.dto.LoginResponse;
 import com.example.ecommerce.repository.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +18,12 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public Result<String> login(@RequestBody Map<String, String> body) {
+    public Result<LoginResponse> login(@RequestBody Map<String, String> body) {
         return Result.success(userService.login(body.get("username"), body.get("password")));
+    }
+
+    @PostMapping("/logout")
+    public Result<String> logout() {
+        return Result.success("已退出登录");
     }
 }

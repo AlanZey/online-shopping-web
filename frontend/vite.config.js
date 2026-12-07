@@ -4,4 +4,17 @@ import vue from '@vitejs/plugin-vue'
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [vue()],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+        configure(proxy) {
+          proxy.on('proxyReq', proxyRequest => {
+            proxyRequest.setHeader('origin', 'http://localhost:5173')
+          })
+        },
+      },
+    },
+  },
 })

@@ -2,14 +2,15 @@ import axios from 'axios'
 import { useUserStore } from '../store/user'
 
 const request = axios.create({
-  baseURL: 'http://localhost:8080/api',
+  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
   timeout: 5000
 })
 
 // 请求拦截器：自动加上 Token
 request.interceptors.request.use(config => {
   const userStore = useUserStore()
-  if (userStore.token) {
+  const isAuthRequest = config.url === '/auth/login' || config.url === '/auth/register'
+  if (userStore.token && !isAuthRequest) {
     config.headers['Authorization'] = `Bearer ${userStore.token}`
   }
   return config
@@ -32,6 +33,11 @@ request.interceptors.response.use(
       const userStore = useUserStore()
       userStore.logout()
       window.location.href = '/login'
+    } else if (error.response && error.response.status === 403) {
+      const message = error.response.data?.message
+      alert(message || '请求被服务器拒绝，请刷新页面后重试')
+    } else if (!error.response) {
+      alert('无法连接后端服务，请确认 http://localhost:8080 已启动')
     } else {
       alert(error.message || '网络错误')
     }

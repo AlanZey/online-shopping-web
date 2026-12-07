@@ -13,7 +13,7 @@ public class Order {
     private Long userId;
     @Column(name = "total_price", nullable = false, precision = 10, scale = 2)
     private BigDecimal totalPrice;
-    private String status = "pending";
+    private String status = "PENDING_PAYMENT";
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
 

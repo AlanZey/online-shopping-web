@@ -1,6 +1,6 @@
 package com.example.ecommerce.controller;
 import com.example.ecommerce.common.Result;
-import com.example.ecommerce.entity.Cart;
+import com.example.ecommerce.dto.CartItemResponse;
 import com.example.ecommerce.repository.service.CartService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +21,7 @@ public class CartController {
     }
 
     @GetMapping
-    public Result<List<Cart>> list(HttpServletRequest request) {
+    public Result<List<CartItemResponse>> list(HttpServletRequest request) {
         return Result.success(cartService.getCartList((Long) request.getAttribute("userId")));
     }
 
