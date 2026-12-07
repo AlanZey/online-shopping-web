@@ -181,6 +181,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import request from '../api/request'
+import { resolveAssetUrl } from '../api/assets'
 
 const tab = ref('overview')
 const stats = ref(null)
@@ -266,8 +267,7 @@ const money = (value) => Number(value || 0).toFixed(2)
 const barWidth = (value) => Math.max(2, (Number(value) / maxDailyRevenue.value) * 100)
 
 const getImageUrl = (url) => {
-  if (!url) return 'https://via.placeholder.com/80?text=No+Image'
-  return url.startsWith('http') ? url : `http://localhost:8080${url}`
+  return resolveAssetUrl(url, 'https://via.placeholder.com/80?text=No+Image')
 }
 const handleImgError = (event) => {
   event.target.src = 'https://via.placeholder.com/80?text=No+Image'

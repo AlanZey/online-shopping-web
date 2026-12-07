@@ -48,6 +48,7 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import request from '../api/request'
+import { resolveAssetUrl } from '../api/assets'
 
 const route = useRoute()
 const router = useRouter()
@@ -109,8 +110,7 @@ const submitProduct = async () => {
 }
 
 const getImageUrl = (url) => {
-  if (!url) return ''
-  return url.startsWith('http') ? url : `http://localhost:8080${url}`
+  return resolveAssetUrl(url)
 }
 
 onMounted(loadProduct)

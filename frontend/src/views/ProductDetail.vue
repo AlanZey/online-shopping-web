@@ -35,6 +35,7 @@
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import request from '../api/request'
+import { resolveAssetUrl } from '../api/assets'
 import { useUserStore } from '../store/user'
 
 const route = useRoute()
@@ -63,8 +64,7 @@ const addToCart = async () => {
 }
 
 const getImageUrl = (url) => {
-  if (!url) return 'https://via.placeholder.com/800x600?text=No+Image'
-  return url.startsWith('http') ? url : `http://localhost:8080${url}`
+  return resolveAssetUrl(url, 'https://via.placeholder.com/800x600?text=No+Image')
 }
 
 const handleImgError = (event) => {

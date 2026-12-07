@@ -54,6 +54,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import request from '../api/request'
+import { resolveAssetUrl } from '../api/assets'
 import { useUserStore } from '../store/user'
 import { useRouter } from 'vue-router'
 
@@ -93,9 +94,7 @@ const handleImgError = (event) => {
 }
 
 const getImageUrl = (url) => {
-  if (!url) return 'https://via.placeholder.com/600x400?text=No+Image'
-  if (url.startsWith('http')) return url
-  return `http://localhost:8080${url}`
+  return resolveAssetUrl(url, 'https://via.placeholder.com/600x400?text=No+Image')
 }
 
 onMounted(loadProducts)

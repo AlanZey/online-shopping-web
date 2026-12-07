@@ -45,6 +45,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import request from '../api/request'
+import { resolveAssetUrl } from '../api/assets'
 import { useRouter } from 'vue-router'
 
 const cartItems = ref([])
@@ -78,8 +79,7 @@ const checkout = async () => {
 }
 
 const getImageUrl = (url) => {
-  if (!url) return 'https://via.placeholder.com/160?text=No+Image'
-  return url.startsWith('http') ? url : `http://localhost:8080${url}`
+  return resolveAssetUrl(url, 'https://via.placeholder.com/160?text=No+Image')
 }
 
 const handleImgError = (event) => {
